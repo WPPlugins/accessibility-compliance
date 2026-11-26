@@ -1,15 +1,15 @@
 === Accessibility Compliance by ACHECKS ===
 
-Contributors:      Cantan Group
+Contributors:      achecks
 Requires at least: 5.2
 Tested up to:      7.2
 Requires PHP:      5.6
 Stable tag:        0.0.4
 License:           Apache License 2.0
 License URI:       https://www.apache.org/licenses/LICENSE-2.0
-Tags:              accessibility, wcag, a11y, compliance, analytics, achecker, tingtun, lighthouse, achecks
+Tags:              accessibility, wcag, a11y, compliance, analytics
 
-This companion plugin to the ACHECKS.org service helps manage and report on your website’s accessibility compliance using the most popular accessibility checkers such as AChecker and Lighthouse for web or Tingtun for PDFs.
+Companion plugin for the ACHECKS.org service: see your site's accessibility reports from AChecker, Lighthouse and Tingtun (PDFs) in WordPress.
 
 == Description ==
 
@@ -24,6 +24,30 @@ Accessibility Compliance by ACHECKS includes powerful features that make reporti
 * Web Reports for a Domain via AChecker
 * PDF Reports for a Domain via Tingtun
 * Lighthouse Mobile and/or Desktop
+
+== External services ==
+
+This plugin is the WordPress companion to the ACHECKS service (achecks.org), which scans websites for accessibility problems. It connects to ACHECKS to show the plans and your site's reports, and to Google Fonts for its icons. It sends nothing until an administrator opens one of the plugin's own pages.
+
+= ACHECKS, from your website's server =
+
+* When an administrator opens the plugin's Dashboard, WordPress requests this site's scan results from `https://achecks.org/api/v1/domain/`. The request carries the site's host name (for example example.com), the page number of the results list, the site's home URL as the referrer, the connection key saved in the plugin's Settings, and the standard WordPress user agent, which contains the WordPress version and the site's address.
+* When ACHECKS answers with a new connection key for the site, the plugin saves it in its Settings.
+
+= ACHECKS, from the administrator's browser =
+
+* When the Dashboard shows the plans, the browser asks `https://achecks.org/currency` which currency to show the prices in. ACHECKS works this out from the IP address the request comes from.
+* When an administrator opens the report for a page or PDF, the browser requests it from `https://achecks.org/api/v1/reports/`, sending the site's host name, the path of that page or PDF, and the connection key.
+
+Like any browser request, these also carry the administrator's IP address and browser user agent, and the site's address as the referrer.
+
+ACHECKS [terms of service](https://www.achecks.org/terms/) and [privacy policy](https://www.achecks.org/privacy/).
+
+= Google Fonts, from the administrator's browser =
+
+* The plugin's Dashboard and Settings pages load the Material Icons font from Google Fonts (`fonts.googleapis.com` and `fonts.gstatic.com`). With those requests Google receives the browser's IP address and user agent, and the site's address as the referrer. Nothing else is sent.
+
+Google [privacy policy](https://policies.google.com/privacy), [terms of service](https://policies.google.com/terms) and [Google Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy).
 
 == Installation ==
 
@@ -80,6 +104,24 @@ Please create a new topic on our [WordPress.org support forum](https://wordpress
 
 == Changelog ==
 
+= 0.0.4 =
+
+* Fixed: the Dashboard showed a critical error when ACHECKS could not be reached, timed out or sent an unexpected reply. It now shows a message instead.
+* Fixed: PHP warnings on the report list, for plans without Lighthouse and for PDF rows.
+* Fixed: PDF reports now show their Tingtun results.
+* Fixed: "Explanation" links in reports now open on achecks.org.
+* Changed: the Dashboard says when this site has no ACHECKS subscription yet.
+* Changed: the plugin's styles, scripts and icon font load only on its own pages, and its styles no longer reach other admin screens.
+* Changed: the connection key is sanitized when it is saved, and the Settings page confirms the save.
+* New: deleting the plugin removes its settings.
+* New: the readme lists the external services the plugin connects to.
+
 = 0.0.1 =
 
 * Initial submission
+
+== Upgrade Notice ==
+
+= 0.0.4 =
+
+Fixes a critical error on the Dashboard when ACHECKS cannot be reached, PHP warnings on the report list, and PDF reports. The plugin's files now load only on its own pages.

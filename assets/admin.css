@@ -1,0 +1,157 @@
+/**
+ * Styles for the plugin's two admin screens (Dashboard and Settings).
+ *
+ * Loaded only on those screens, and every rule is scoped to .acachecks-wrap,
+ * so nothing here changes other admin screens.
+ */
+
+.acachecks-wrap {
+	--mdc-theme-primary: #37474f;
+	--mdc-theme-secondary: #9dff20;
+}
+
+.acachecks-wrap svg.achecks-logo {
+	max-height: 40px;
+	float: right;
+	margin: 5px;
+	color-scheme: only light;
+}
+
+.acachecks-wrap .content {
+	display: none;
+}
+
+.acachecks-wrap .content--active {
+	display: block;
+	margin-top: 20px;
+}
+
+.acachecks-wrap .mdc-dialog {
+	z-index: 999999;
+}
+
+.acachecks-wrap .mdc-dialog__surface {
+	height: 100%;
+}
+
+.acachecks-wrap .material-icons.small {
+	font-size: 14px;
+	vertical-align: middle;
+}
+
+.acachecks-wrap .material-icons.grey {
+	color: #616161;
+}
+
+.acachecks-wrap .material-icons.green {
+	color: #1b5e20;
+}
+
+.acachecks-wrap .material-icons.amber {
+	color: #a86200;
+}
+
+.acachecks-wrap .material-icons.red {
+	color: #b71c1c;
+}
+
+.acachecks-wrap .width-400 {
+	max-width: 400px;
+	overflow: hidden;
+}
+
+.acachecks-wrap .hidden {
+	display: none !important;
+}
+
+.acachecks-wrap .sticky-action {
+	position: sticky;
+	right: 0;
+	background-color: #fff;
+}
+
+.acachecks-wrap .body-content {
+	max-width: 650px;
+	margin: auto;
+}
+
+.acachecks-wrap .mdc-typography--headline5 {
+	text-transform: uppercase;
+	font-weight: 700;
+}
+
+.acachecks-wrap .mdc-typography--headline4 {
+	font-weight: 900;
+}
+
+.acachecks-wrap .mdc-card {
+	padding: 24px;
+}
+
+.acachecks-wrap .full-width {
+	width: 100%;
+}
+
+.acachecks-wrap .text-align-center {
+	text-align: center;
+}
+
+.acachecks-wrap .flex-bottom {
+	flex: auto;
+}
+
+.acachecks-wrap .flex-bottom > div {
+	place-self: flex-end;
+}
+
+.acachecks-wrap iframe {
+	width: 100%;
+	min-height: 200px;
+}
+
+.acachecks-wrap .mdc-button--raised:not(:disabled) {
+	background-color: #9dff20;
+	color: #000;
+	min-width: 20vw;
+}
+
+.acachecks-wrap .price .currency {
+	font-weight: 800;
+	color: #37474f;
+	font-size: 18px;
+	margin-right: 5px;
+	float: left;
+	margin-top: 3px;
+}
+
+.acachecks-wrap .price .amount {
+	font-weight: 900;
+	font-size: 42px;
+}
+
+.acachecks-wrap .price .cadence {
+	font-weight: 500;
+	color: #37474f;
+	font-size: 14px;
+	margin-left: 10px;
+	display: inline-block;
+	width: 50px;
+}
+
+.acachecks-wrap .checkmarks {
+	list-style-type: none;
+}
+
+.acachecks-wrap .checkmarks > li:before {
+	content: "\2713  "; /* Check mark and a space. */
+	font-weight: 800;
+	background-color: var(--mdc-theme-secondary);
+	color-scheme: light only;
+	margin-right: 10px;
+	padding: 2px 0 0 2px;
+	border-radius: 100%;
+}
+
+.acachecks-wrap .acachecks-tingtun td {
+	vertical-align: top;
+}
